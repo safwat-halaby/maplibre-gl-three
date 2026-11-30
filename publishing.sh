@@ -82,6 +82,12 @@ else
     exit 1
 fi
 
+echoBold "Checking if authorized to upload"
+set -x
+npm whoami
+set +x
+
+
 echoBold "Building project"
 npm install
 npm run syncDeps
@@ -130,7 +136,6 @@ await_manual_action "Kill webpack manually from task manager until we find a bet
 
 echoBold "Last confirmations..."
 set -x
-npm whoami
 npm publish --dry-run
 set +x
 
