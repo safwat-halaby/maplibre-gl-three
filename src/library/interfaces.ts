@@ -75,7 +75,7 @@ export interface TilesRendererConfig {
      * This is used internally by 3d-tiles-renderer to decompress Draco-compressed 3D Tiles.
      * This is ignored if {@link Load3dTilesOptions.autoLoaders} is set to `false` when calling {@link ThreeLayer.load3dTiles}.
      * 
-     * @defaultValue https://cdn.jsdelivr.net/npm/three@0.186.1/examples/jsm/libs/draco/
+     * @defaultValue https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/libs/draco/
      * 
      * @see {@link https://maplibre-gl-three.readthedocs.io/latest/principles/#network-dependencies | More info about network dependencies}
      */
@@ -85,7 +85,7 @@ export interface TilesRendererConfig {
      * This is used internally by 3d-tiles-renderer.
      * This is ignored if {@link Load3dTilesOptions.autoLoaders} is set to `false` when calling {@link ThreeLayer.load3dTiles}.
      * 
-     * @defaultValue https://cdn.jsdelivr.net/npm/three@0.186.1/examples/jsm/libs/basis/
+     * @defaultValue https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/libs/basis/
      * 
      * @see {@link https://maplibre-gl-three.readthedocs.io/latest/principles/#network-dependencies | More info about network dependencies}
      */

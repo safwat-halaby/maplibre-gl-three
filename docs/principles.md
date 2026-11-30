@@ -77,8 +77,8 @@ By default a vertical datum is fetched from `https://cdn.jsdelivr.net` when [`Th
 ```js
 const threeDManager = new ThreeDManager({
     tilesRendererConfig: {
-        dracoPath: 'https://cdn.jsdelivr.net/npm/three@0.186.1/examples/jsm/libs/draco/',
-        ktx2Path: 'https://cdn.jsdelivr.net/npm/three@0.186.1/examples/jsm/libs/basis/',
+        dracoPath: 'https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/libs/draco/',
+        ktx2Path: 'https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/libs/basis/',
     },
     verticalDatum: {
         enabled: true,

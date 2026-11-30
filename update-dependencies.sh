@@ -17,3 +17,5 @@ npm install --save-peer "three"
 
 npm uninstall --save-dev "@types/three"
 npm install --save-dev "@types/three"
+
+# perform `npm run syncDeps`` after and do sanity tests

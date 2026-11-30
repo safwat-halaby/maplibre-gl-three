@@ -36,8 +36,8 @@ const map = await (async () => {
 map.on('load', async () => {
     const threeDManager = new ThreeDManager({
         tilesRendererConfig: {
-            dracoPath: "/dependencies/three@0.186.1/examples/jsm/libs/draco/",
-            ktx2Path: "/dependencies/three@0.186.1/examples/jsm/libs/basis/",
+            dracoPath: "/dependencies/three@0.187.0/examples/jsm/libs/draco/",
+            ktx2Path: "/dependencies/three@0.187.0/examples/jsm/libs/basis/",
         },
         verticalDatum: {
             path: "/datasets/vertical-datum/egm96-15-uint16.tif",
