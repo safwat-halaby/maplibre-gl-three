@@ -50,7 +50,6 @@ echoBold() {
 }
 trap cleanup EXIT
 
-
 echoBold "Initial safety checks"
 if [ "$(git rev-parse --is-inside-work-tree)" != "true" ]; then
     echo "This script must be run inside a git worktree."
@@ -64,9 +63,10 @@ fi
 echo 'Confirm `package.json` has the intended `name`, `version`, `description`, `license`, `exports`, `files`, `peerDependencies`, and `devDependencies`' 
 await_manual_action "Bump the version now in package.json"
 
-##### Obtain version from package.json
 published_version="$(node -p "require('./package.json').version")"
 release_name="v$published_version"
+release_date="$(date +%F)"
+
 echoBold "Running semi-auto checklist for publishing $release_name"
 if git rev-parse -q --verify "refs/tags/$release_name" >/dev/null; then
     echo "Git tag $release_name already exists."
@@ -74,7 +74,6 @@ if git rev-parse -q --verify "refs/tags/$release_name" >/dev/null; then
 fi
 
 echoBold "Updating changelog header"
-release_date="$(date +%F)"
 if [ "$(sed -n '3p' "$changelog_file")" = "## Next version" ]; then
     sed -i "3s/^## Next version$/## $published_version - $release_date/" "$changelog_file"
 else
@@ -174,6 +173,9 @@ set +x
 echoBold "Stage changed files, commit $release_name, and create tag $release_name"
 set -x
 git add -A
+set +x
+await_manual_action "About to commit and push. Last change to modify commit"
+set -x
 if git diff --cached --quiet; then
     git commit --allow-empty -m "$release_name"
 else
