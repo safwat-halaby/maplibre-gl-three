@@ -198,3 +198,8 @@ static_server_pid=""
 
 echoBold "Published and smoke-tested successfully."
 cleanuptmp
+
+
+await_manual_action "Bump the docs branch to trigger docs rebuild. visit https://maplibre-gl-three.readthedocs.io/latest/changelog/ to verify"
+
+await_manual_action "Update maplibre-gl-js dependency map if needed. git pull, npm install, npm start, then browse to http://localhost:9966/test/examples/add-3d-tiles-3d-objects-and-models-using-threejs.html and http://localhost:9966/test/examples/raycast-3d-tiles-using-threejs.html for verification"
