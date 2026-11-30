@@ -4,12 +4,12 @@
 
 ## 3.1.0 - 2026-11-30
 
-Improved vertical datum handling.
+Improved vertical datum handling. More information can be found [in the docs](principles.md#heights-and-datums).
 
-- The user can choose between a low res 15 arcminute 1.19MiB file (default) and a high res 5-arcminute 6.25MiB file. More information can be found [in the docs](principles.md#heights-and-datums).
+- The user can choose between a low res 15 arcminute 1.19MiB file (default) and a high res 5-arcminute 6.25MiB file.
+- The vertical datum files are now internally a UInt16, making them smaller without incurring any data loss. Although the default file is smaller than before, In terms of data the default file has identical data to the previous file hosted at `https://cdn.proj.org`. This is not a breaking change.
 - The tif reader can now handle `scale` and `offset` parameters, allowing a wider range of tif formats.
-- The vertical datum files are now internally a UInt16, making them smaller without incurring any data loss.
-- The datum files are now delivered via jsDeliver by default.
+- The datum files are now delivered via jsDelivr by default.
 - The datum files are now bundled with the library and can be found in `node_modules`.
 
 ## 3.0.2 - 2026-10-07
