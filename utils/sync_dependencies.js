@@ -43,7 +43,6 @@ const DEPENDENCIES = {
 		'dist/maplibre-gl-shared.mjs',
 		'dist/maplibre-gl-worker.mjs',
 		'dist/maplibre-gl.mjs.map',
-		'dist/maplibre-gl-shared.mjs.map',
 		'dist/maplibre-gl-worker.mjs.map',
 		'dist/maplibre-gl.css'
 	],
