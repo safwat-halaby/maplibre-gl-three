@@ -2,7 +2,7 @@ import { fromArrayBuffer, type GeoTIFFImage, type TypedArray } from "geotiff";
 import type { Fetcher, GeographicRaster } from '../core/internal-interfaces';
 import type { LngLat, VerticalDatumOptions } from '../interfaces';
 
-const DEFAULT_VERTICAL_DATUM_PATH = 'https://cdn.proj.org/us_nga_egm96_15.tif';
+const DEFAULT_VERTICAL_DATUM_PATH = 'https://cdn.jsdelivr.net/npm/maplibre-gl-three@3.0.2/www/datasets/vertical-datum/egm96-15-uint16.tif';
 
 export class GeoTiffGeographicRaster implements GeographicRaster {
 	private enabled: boolean;
@@ -12,6 +12,8 @@ export class GeoTiffGeographicRaster implements GeographicRaster {
 	private raster: TypedArray | null = null;
 	private width: number = 0;
 	private height: number = 0;
+	private scale: number = 1;
+	private offset: number = 0;
 	constructor(
 		private fetcher: Fetcher,
 		{ path = DEFAULT_VERTICAL_DATUM_PATH, enabled = true }: VerticalDatumOptions = {},
@@ -29,6 +31,12 @@ export class GeoTiffGeographicRaster implements GeographicRaster {
 		}
 		const tiff = await fromArrayBuffer(await response.arrayBuffer());
 		const image = await tiff.getImage();
+		const metadata = await image.getGDALMetadata(0);
+		const scale = metadata?.SCALE === undefined ? 1 : Number(metadata.SCALE);
+		const offset = metadata?.OFFSET === undefined ? 0 : Number(metadata.OFFSET);
+		if (!Number.isFinite(scale) || !Number.isFinite(offset)) {
+			throw new Error('Invalid GeoTIFF band scale or offset');
+		}
 		// Construct the WGS84 forward affine matrix.
 		// The matrix construction is adopted from the geotiff usage example without much modification or understanding:
 		// https://geotiffjs.github.io/geotiff.js/#example-usage
@@ -47,6 +55,8 @@ export class GeoTiffGeographicRaster implements GeographicRaster {
 		this.raster = raster;
 		this.width = width;
 		this.height = height;
+		this.scale = scale;
+		this.offset = offset;
 		// todo - consider reading tiles instead of whole image
 		// const width = image.getWidth();
 		// const height = image.getHeight();
@@ -60,7 +70,7 @@ export class GeoTiffGeographicRaster implements GeographicRaster {
 		if (!this.image || !this.raster) throw new Error('init() must succeed before calling getPixelValue');
 		const pixelX = ((Math.floor(x) % this.width) + this.width) % this.width;
 		const pixelY = Math.max(0, Math.min(this.height - 1, Math.floor(y)));
-		return this.raster[pixelX + pixelY * this.width];
+		return this.raster[pixelX + pixelY * this.width] * this.scale + this.offset;
 	}
 	public wgs84ToPixels([lon, lat]: LngLat): [number, number] {
 		if (!this.enabled) return [0, 0];

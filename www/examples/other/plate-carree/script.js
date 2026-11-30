@@ -40,7 +40,7 @@ map.on('load', async () => {
             ktx2Path: "/dependencies/three@0.186.1/examples/jsm/libs/basis/",
         },
         verticalDatum: {
-            path: "/datasets/vertical-datum/us_nga_egm96_15.tif",
+            path: "/datasets/vertical-datum/egm96-15-uint16.tif",
         },
         calculateAnchorPoint: PlateCarreeTools.calculatePlateCarreeAnchorPoint,
         getTransformParameters: PlateCarreeTools.getPlateCarreeTransformParameters,

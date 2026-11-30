@@ -96,7 +96,7 @@ Links from the maplibre-gl-three [docs website](https://maplibre-gl-three.readth
 
 ## About
 
-- **License**: MIT license. See the full license [here](license.md).
+- **License**: MIT license. See the full license in [LICENSE.txt](LICENSE.txt).
 - **Source code**: [https://github.com/safwat-halaby/maplibre-gl-three](https://github.com/safwat-halaby/maplibre-gl-three)
 - **Contact**: See the [contact page](https://maplibre-gl-three.readthedocs.io/latest/contact/).
 

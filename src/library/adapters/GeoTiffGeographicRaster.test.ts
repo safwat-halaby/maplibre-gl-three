@@ -1,9 +1,9 @@
 import { beforeAll, expect, test } from 'vitest';
+import { writeArrayBuffer } from 'geotiff';
 import { GeoTiffGeographicRaster } from './GeoTiffGeographicRaster';
 import { LocalFetcher } from './LocalFetcher';
-
 // URL is converted to a local fs call internally
-const mockUrl = 'http://localhost:6153/datasets/vertical-datum/us_nga_egm96_15.tif';
+const mockUrl = 'http://localhost:6153/datasets/vertical-datum/egm96-15-uint16.tif';
 const localFetcher = new LocalFetcher();
 
 let raster: GeoTiffGeographicRaster;
@@ -18,7 +18,28 @@ test('reads the raster pixel for a supplied WGS84 point', async () => {
 
 	expect(
 		raster.getPixelValue([Math.floor(x), Math.floor(y)]),
-	).toBeCloseTo(19.7542, 4);
+	).toBeCloseTo(19.755, 3);
+});
+
+test('reads the higher resolution UInt16 grid', async () => {
+	const fineRaster = new GeoTiffGeographicRaster(localFetcher, {
+		path: 'http://localhost:6153/datasets/vertical-datum/egm96-5-uint16.tif',
+	});
+	await fineRaster.init();
+	expect(fineRaster.getPixelValue(fineRaster.wgs84ToPixels([35.049, 31.703]))).toBeCloseTo(19.755, 3);
+});
+
+test('reads a GeoTIFF without scale or offset as raw values', async () => {
+	const buffer = writeArrayBuffer([12, 34, 56, 78], {
+		width: 2, height: 2,
+		ModelPixelScale: [1, 1, 0],
+		ModelTiepoint: [0, 0, 0, 0, 0, 0],
+	});
+	const unscaled = new GeoTiffGeographicRaster({
+		fetch: async () => new Response(buffer),
+	}, { path: 'unscaled.tif' });
+	await unscaled.init();
+	expect(unscaled.getPixelValue([1, 0])).toBe(34);
 });
 
 test('wraps longitude at the east/west edges', async () => {

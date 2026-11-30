@@ -49,6 +49,10 @@ const threeDManager = new ThreeDManager({
 ```
 This has consequences if you're using additional externally sourced ECEF coordinates; they will not sit correctly on your 3D Tiles or MapLibre map.
 
+**E. You need a more accurate vertical datum**
+
+This is not likely to be the culprit but could be the issue if you're dealing with very high accuracy. You can point the project to a more accurate vertical datum as described in [the principles section about heights](principles.md#heights-and-datums).
+
 ## I am seeing weird vertical lines on the edges of terrain tiles
 
 You're likely using a MapLibre terrain along with a transparent background. You have two options.

@@ -53,8 +53,8 @@ export interface VerticalDatumOptions {
      * 
      * @see {@link https://maplibre-gl-three.readthedocs.io/latest/principles/#heights-and-datums | More info about vertical datums in this library}
      * @see {@link https://maplibre-gl-three.readthedocs.io/latest/principles/#network-dependencies | More info about network dependencies}
-     * @see {@link https://github.com/OSGeo/PROJ-data/tree/master | More info about the datum file and the CDN}
-     * @defaultValue https://cdn.proj.org/us_nga_egm96_15.tif
+     * @see {@link https://github.com/safwat-halaby/maplibre-gl-three/tree/master/www/datasets/vertical-datum | More info about the datum files}
+     * @defaultValue https://cdn.jsdelivr.net/npm/maplibre-gl-three@3.0.2/www/datasets/vertical-datum/egm96-15-uint16.tif
      */
     path?: string;
     /**
@@ -107,7 +107,7 @@ export interface ThreeDManagerOptions {
      * Configuration for loading and applying a vertical datum, necessary for accurate above-sea-level calculations.
      * 
      * @see {@link https://maplibre-gl-three.readthedocs.io/latest/principles/#heights-and-datums | More info about height handling}
-     * @see {@link https://github.com/OSGeo/PROJ-data/tree/master | More info about the vertical datum file}
+     * @see {@link https://github.com/safwat-halaby/maplibre-gl-three/tree/master/www/datasets/vertical-datum | More info about the vertical datum files}
      * @see {@link https://maplibre-gl-three.readthedocs.io/latest/principles/#network-dependencies | More info about network dependencies}
      */
     verticalDatum?: VerticalDatumOptions;

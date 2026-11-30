@@ -26,13 +26,29 @@ Within a layer itself, depth is ruled by distance from camera by default. Nearer
 
 ### Heights and datums
 
-*Before reading this, make sure you understand the difference between 3D Tiles and MapLibre's 3D terrain.*
+*Recommended backround knowledge: Understanding the difference between 3D Tiles and MapLibre's 3D terrain.*
 
 Georeferenced 3D Tiles work in ECEF coordinates; a 3-number coordinate representing an offset from the Earth's core. `[0, 0, 0]` is the Earth's center. ECEF does not really care about sea level.
 
-On the other hand, MapLibre uses longitude/latitude, and MapLibre 3D terrain uses height above sea level (orthometric height).
+On the other hand, MapLibre uses longitude/latitude, and the MapLibre 3D terrain uses height above sea level (orthometric height).
 
-As strange as it sounds, sea level is [not uniform](https://en.wikipedia.org/wiki/Geoid), so converting from ECEF to MapLibre's height cannot happen with pure math alone, and requires a dataset known as a vertical datum. By default, this library loads the EGM96 datum from `https://cdn.proj.org/us_nga_egm96_15.tif` (2.6MiB) as soon as the `threeDManager` is initialized. More info about the file and the CDN used can be found [here](https://github.com/OSGeo/PROJ-data/tree/master). The vertical datum is used whenever you convert from ECEF to `lngLatAlt` or vice versa. You can configure a different URL to fetch from, or you can disable the vertical datum altogether, in which case any ECEF to `lngLatAlt` will yield ellipsoidal height, and not sea-level height.
+As strange as it sounds, sea level is [not uniform](https://en.wikipedia.org/wiki/Geoid), so converting from ECEF to MapLibre's height cannot happen with pure math alone, and requires a dataset known as a vertical datum. By default, this library loads the low-res 1.19MiB 15-arcminute EGM96 grid from jsDelivr as soon as the `threeDManager` is initialized. The vertical datum is used whenever you convert from ECEF to `lngLatAlt` or vice versa.
+
+You can configure a different URL to fetch from, or you can disable the vertical datum altogether, in which case any ECEF to `lngLatAlt` will yield ellipsoidal height, and not sea-level height. The CDN urls are currently: 
+
+```md
+## 15-minute - 1.19MiB - default
+
+https://cdn.jsdelivr.net/npm/maplibre-gl-three@3.0.2/www/datasets/vertical-datum/egm96-15-uint16.tif
+
+## 5-minute - 6.25MiB
+
+https://cdn.jsdelivr.net/npm/maplibre-gl-three@3.0.2/www/datasets/vertical-datum/egm96-5-uint16.tif
+```
+
+The 5-minute dataset is high-resolution but is larger. For the accuracy tradeoffs between the two datasets, please refer to the [GeographicLib docs](https://geographiclib.sourceforge.io/C++/doc/geoid.html#geoidinterp), bearing in mind that maplibre-gl-three uses bilinear interpolation when sampling.
+
+Both datasets are included in the npm package and can be found in node_modules and self-hosted. See the [vertical datum documentation](https://github.com/safwat-halaby/maplibre-gl-three/tree/master/www/datasets/vertical-datum) for their provenance and format.
 
 Note that if the original data itself has vertical errors, the automatic datum corrections cannot fix those, and you would need to offset the objects manually.
 
@@ -56,7 +72,7 @@ You're out of luck. Your 3D Tiles have slopes, but MapLibre does not have any gr
 
 3d-tiles-renderer has some network dependencies that are lazily fetched from `https://cdn.jsdelivr.net` when needed. You can fetch them from elsewhere by changing `ThreeDManager`'s `tilesRendererConfig` options (see below).
 
-By default a vertical datum is fetched from `https://cdn.proj.org` when [`ThreeDManager.init()`](api/index.md#init) is called. This can be modified or disabled via [`VericalDatumOptions`](./api/index.md#verticaldatumoptions). Here are the default options:
+By default a vertical datum is fetched from `https://cdn.jsdelivr.net` when [`ThreeDManager.init()`](api/index.md#init) is called. This can be modified or disabled via [`VerticalDatumOptions`](./api/index.md#verticaldatumoptions). Here are the default options:
 
 ```js
 const threeDManager = new ThreeDManager({
@@ -66,7 +82,7 @@ const threeDManager = new ThreeDManager({
     },
     verticalDatum: {
         enabled: true,
-        path: 'https://cdn.proj.org/us_nga_egm96_15.tif'
+        path: 'https://cdn.jsdelivr.net/npm/maplibre-gl-three@3.0.2/www/datasets/vertical-datum/egm96-15-uint16.tif'
     }
 });
 ```

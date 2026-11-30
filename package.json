@@ -51,6 +51,8 @@
     "dist/**/*.js.map",
     "dist/**/*.d.ts",
     "dist/**/*.d.ts.map",
+    "www/datasets/vertical-datum/egm96-15-uint16.tif",
+    "www/datasets/vertical-datum/egm96-5-uint16.tif",
     "README.md"
   ],
   "dependencies": {
