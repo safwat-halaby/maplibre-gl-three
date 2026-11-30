@@ -67,9 +67,9 @@
   "devDependencies": {
     "@types/node": "^26.6.4",
     "@types/three": "^0.187.0",
-    "3d-tiles-renderer": "*",
-    "maplibre-gl": "*",
-    "three": "*",
+    "3d-tiles-renderer": "^0.5.4",
+    "maplibre-gl": "^6.20.0",
+    "three": "^0.187.0",
     "tsup": "^8.5.1",
     "typedoc": "^0.28.20",
     "typedoc-plugin-markdown": "^4.13.1",
