@@ -39,11 +39,11 @@ You can configure a different URL to fetch from, or you can disable the vertical
 ```md
 ## 15-minute - 1.19MiB - default
 
-https://cdn.jsdelivr.net/npm/maplibre-gl-three@3.0.2/www/datasets/vertical-datum/egm96-15-uint16.tif
+https://cdn.jsdelivr.net/npm/maplibre-gl-three@3.1.0/www/datasets/vertical-datum/egm96-15-uint16.tif
 
 ## 5-minute - 6.25MiB
 
-https://cdn.jsdelivr.net/npm/maplibre-gl-three@3.0.2/www/datasets/vertical-datum/egm96-5-uint16.tif
+https://cdn.jsdelivr.net/npm/maplibre-gl-three@3.1.0/www/datasets/vertical-datum/egm96-5-uint16.tif
 ```
 
 The 5-minute dataset is high-resolution but is larger. For the accuracy tradeoffs between the two datasets, please refer to the [GeographicLib docs](https://geographiclib.sourceforge.io/C++/doc/geoid.html#geoidinterp), bearing in mind that maplibre-gl-three uses bilinear interpolation when sampling.
@@ -82,7 +82,7 @@ const threeDManager = new ThreeDManager({
     },
     verticalDatum: {
         enabled: true,
-        path: 'https://cdn.jsdelivr.net/npm/maplibre-gl-three@3.0.2/www/datasets/vertical-datum/egm96-15-uint16.tif'
+        path: 'https://cdn.jsdelivr.net/npm/maplibre-gl-three@3.1.0/www/datasets/vertical-datum/egm96-15-uint16.tif'
     }
 });
 ```

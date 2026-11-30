@@ -1,7 +1,5 @@
 # Changelog
 
-## Next version
-
 ## 3.1.0 - 2026-11-30
 
 Improved vertical datum handling. More information can be found [in the docs](principles.md#heights-and-datums).

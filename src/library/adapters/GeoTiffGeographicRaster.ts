@@ -2,7 +2,7 @@ import { fromArrayBuffer, type GeoTIFFImage, type TypedArray } from "geotiff";
 import type { Fetcher, GeographicRaster } from '../core/internal-interfaces';
 import type { LngLat, VerticalDatumOptions } from '../interfaces';
 
-const DEFAULT_VERTICAL_DATUM_PATH = 'https://cdn.jsdelivr.net/npm/maplibre-gl-three@3.0.2/www/datasets/vertical-datum/egm96-15-uint16.tif';
+const DEFAULT_VERTICAL_DATUM_PATH = 'https://cdn.jsdelivr.net/npm/maplibre-gl-three@3.1.0/www/datasets/vertical-datum/egm96-15-uint16.tif';
 
 export class GeoTiffGeographicRaster implements GeographicRaster {
 	private enabled: boolean;

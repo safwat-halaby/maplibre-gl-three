@@ -54,7 +54,7 @@ export interface VerticalDatumOptions {
      * @see {@link https://maplibre-gl-three.readthedocs.io/latest/principles/#heights-and-datums | More info about vertical datums in this library}
      * @see {@link https://maplibre-gl-three.readthedocs.io/latest/principles/#network-dependencies | More info about network dependencies}
      * @see {@link https://github.com/safwat-halaby/maplibre-gl-three/tree/master/www/datasets/vertical-datum | More info about the datum files}
-     * @defaultValue https://cdn.jsdelivr.net/npm/maplibre-gl-three@3.0.2/www/datasets/vertical-datum/egm96-15-uint16.tif
+     * @defaultValue https://cdn.jsdelivr.net/npm/maplibre-gl-three@3.1.0/www/datasets/vertical-datum/egm96-15-uint16.tif
      */
     path?: string;
     /**
