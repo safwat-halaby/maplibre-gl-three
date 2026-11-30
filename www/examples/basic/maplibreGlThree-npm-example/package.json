@@ -10,7 +10,7 @@
     "registry_dependency": "npm uninstall maplibre-gl-three && npm install maplibre-gl-three"
   },
   "dependencies": {
-    "maplibre-gl": "^6.11.2",
+    "maplibre-gl": "^6.20.0",
     "maplibre-gl-three": "3.0.2"
   },
   "devDependencies": {
