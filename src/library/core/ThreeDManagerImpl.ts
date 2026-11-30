@@ -43,7 +43,7 @@ export class ThreeDManagerImpl {
     
 
     private moveHandler = () => {
-        // Coalesce moves until the next render, then rebase all scenes together.
+        // Coalesce moves until the next render.
         this.anchorDirty = true;
         this.mapInstance?.triggerRepaint();
     };
@@ -337,7 +337,8 @@ export class ThreeDManagerImpl {
      */
     private updateAnchor(): void {
         if (!this.anchorDirty || !this.mapInstance) return;
-        // calculate the anchor point. The default calculation is `calculateWebMercatorAnchorPoint` but is user-overridable.
+        // calculate the anchor point. The default calculation is `calculateWebMercatorAnchorPoint` returns Maplibre's camera center,
+        // but it is user-overridable.
         const anchor4326 = this.calculateAnchorPoint(this.mapInstance);
         const ecefToLocal = ecefToLocalMatrix(anchor4326, this.getGeoidUndulation(anchor4326));
         // The Three.js objects have ECEF coordinates, but they are children of the scene.

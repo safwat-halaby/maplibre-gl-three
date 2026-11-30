@@ -55,10 +55,10 @@ export function getEcefOrientationMatrix(lngLat: LngLat | LngLatAlt): Quaternion
 }
 
 export function ecefToLocalMatrix(anchor: LngLat, ellipsoidalHeight: number): Matrix4 {
-    // This function is sometimes called with `anchor=anchor4326` (when camera moves)
+    // This function is sometimes called with `anchor=anchor4326` (from updateAnchor, when camera moves)
     // but sometimes it is called with an arbitrary LngLat (when the API user translates stuff).
     //
-    // The explanaiton addresses the first case, but a similar explanation applies to the more general case.
+    // The explanation addresses the first case, but a similar explanation applies to the more general case.
     // It helps to imagine the initial Three.js LocalSpace coordinate system as identical to the ECEF system, [0,0,0] being the Earth's core, and the 3D model resting somewhere on the shell.
     // EcefAnchor is also somewhere on the shell, sitting exactly at the ellipsoidal height of 0.
     // We don't like that. We want EcefAnchor to be at [0,0,0] LocalSpace. This transformation takes care of that.
